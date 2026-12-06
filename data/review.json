@@ -16,6 +16,10 @@
     "isGroup": false
   },
   {
+    "name": "1、5M!LK",
+    "isGroup": true
+  },
+  {
     "name": "100% V",
     "isGroup": true
   },
@@ -444,10 +448,6 @@
     "isGroup": false
   },
   {
-    "name": "AEEO",
-    "isGroup": false
-  },
-  {
     "name": "AEONIT",
     "isGroup": true
   },
@@ -536,12 +536,12 @@
     "isGroup": false
   },
   {
-    "name": "Aila",
+    "name": "Aida",
     "isGroup": true
   },
   {
-    "name": "Ailee",
-    "isGroup": false
+    "name": "Aila",
+    "isGroup": true
   },
   {
     "name": "AIRI",
@@ -1064,10 +1064,6 @@
     "isGroup": true
   },
   {
-    "name": "Awon",
-    "isGroup": false
-  },
-  {
     "name": "Ayalon Adam",
     "isGroup": false
   },
@@ -1141,6 +1137,10 @@
   },
   {
     "name": "B.Y.G.",
+    "isGroup": true
+  },
+  {
+    "name": "B.YOUR SIDE",
     "isGroup": true
   },
   {
@@ -1276,6 +1276,10 @@
     "isGroup": false
   },
   {
+    "name": "Banana Girl",
+    "isGroup": true
+  },
+  {
     "name": "Bandage",
     "isGroup": true
   },
@@ -1297,10 +1301,6 @@
   },
   {
     "name": "Bang Minjung",
-    "isGroup": false
-  },
-  {
-    "name": "Bang Si-hyuk",
     "isGroup": false
   },
   {
@@ -1904,10 +1904,6 @@
     "isGroup": false
   },
   {
-    "name": "Cha Yeju",
-    "isGroup": false
-  },
-  {
     "name": "Cha Yoon Ji",
     "isGroup": false
   },
@@ -1949,10 +1945,6 @@
   },
   {
     "name": "Chan Young",
-    "isGroup": false
-  },
-  {
-    "name": "Chancellor",
     "isGroup": false
   },
   {
@@ -2280,15 +2272,15 @@
     "isGroup": false
   },
   {
+    "name": "Choi Seoyeon",
+    "isGroup": false
+  },
+  {
     "name": "Choi Seung Hun",
     "isGroup": false
   },
   {
     "name": "Choi Soeun",
-    "isGroup": false
-  },
-  {
-    "name": "Choi Soobin",
     "isGroup": false
   },
   {
@@ -2737,7 +2729,7 @@
   },
   {
     "name": "December",
-    "isGroup": false
+    "isGroup": true
   },
   {
     "name": "Dee",
@@ -3048,7 +3040,15 @@
     "isGroup": true
   },
   {
+    "name": "dxp",
+    "isGroup": true
+  },
+  {
     "name": "DXTEEN",
+    "isGroup": true
+  },
+  {
+    "name": "E-TRIBE",
     "isGroup": true
   },
   {
@@ -3456,10 +3456,6 @@
     "isGroup": true
   },
   {
-    "name": "Hailey",
-    "isGroup": false
-  },
-  {
     "name": "Hale",
     "isGroup": false
   },
@@ -3852,10 +3848,6 @@
     "isGroup": false
   },
   {
-    "name": "Hongeun",
-    "isGroup": false
-  },
-  {
     "name": "Honghyun",
     "isGroup": false
   },
@@ -3930,6 +3922,10 @@
   {
     "name": "Hunteria",
     "isGroup": false
+  },
+  {
+    "name": "HUS",
+    "isGroup": true
   },
   {
     "name": "Hush",
@@ -4164,6 +4160,10 @@
     "isGroup": true
   },
   {
+    "name": "izi",
+    "isGroup": true
+  },
+  {
     "name": "Izumi",
     "isGroup": false
   },
@@ -4206,6 +4206,10 @@
   {
     "name": "JAESSBEE",
     "isGroup": true
+  },
+  {
+    "name": "Jang Jae Hyung",
+    "isGroup": false
   },
   {
     "name": "Jang Jane",
@@ -4328,6 +4332,10 @@
     "isGroup": true
   },
   {
+    "name": "Jo Eunbyul",
+    "isGroup": false
+  },
+  {
     "name": "Jo Jae Hyeon",
     "isGroup": false
   },
@@ -4405,10 +4413,6 @@
   },
   {
     "name": "Joo Young-hoon",
-    "isGroup": false
-  },
-  {
-    "name": "Joung Min",
     "isGroup": false
   },
   {
@@ -4553,14 +4557,6 @@
   },
   {
     "name": "Kad",
-    "isGroup": false
-  },
-  {
-    "name": "Kael",
-    "isGroup": false
-  },
-  {
-    "name": "Kaiji",
     "isGroup": false
   },
   {
@@ -4732,7 +4728,7 @@
     "isGroup": false
   },
   {
-    "name": "Kevin Oh",
+    "name": "Kevin Park",
     "isGroup": false
   },
   {
@@ -4816,14 +4812,6 @@
     "isGroup": false
   },
   {
-    "name": "Kim Ciel",
-    "isGroup": false
-  },
-  {
-    "name": "Kim Dabin",
-    "isGroup": false
-  },
-  {
     "name": "Kim Dae Hee",
     "isGroup": false
   },
@@ -4872,6 +4860,10 @@
     "isGroup": false
   },
   {
+    "name": "Kim Eui Jean",
+    "isGroup": false
+  },
+  {
     "name": "Kim Eui Seo",
     "isGroup": false
   },
@@ -4908,6 +4900,10 @@
     "isGroup": false
   },
   {
+    "name": "Kim Gun Dae",
+    "isGroup": false
+  },
+  {
     "name": "Kim Gun-mo",
     "isGroup": false
   },
@@ -4921,10 +4917,6 @@
   },
   {
     "name": "Kim Gyuri",
-    "isGroup": false
-  },
-  {
-    "name": "Kim Ha Sung",
     "isGroup": false
   },
   {
@@ -4973,10 +4965,6 @@
   },
   {
     "name": "Kim Jang-hoon",
-    "isGroup": false
-  },
-  {
-    "name": "Kim Jeonghoon",
     "isGroup": false
   },
   {
@@ -5032,6 +5020,10 @@
     "isGroup": false
   },
   {
+    "name": "Kim Jun Yeong",
+    "isGroup": false
+  },
+  {
     "name": "Kim Juna",
     "isGroup": false
   },
@@ -5060,6 +5052,10 @@
     "isGroup": false
   },
   {
+    "name": "Kim Lina",
+    "isGroup": false
+  },
+  {
     "name": "Kim Marie",
     "isGroup": false
   },
@@ -5077,10 +5073,6 @@
   },
   {
     "name": "Kim Min Seo",
-    "isGroup": false
-  },
-  {
-    "name": "Kim Minji",
     "isGroup": false
   },
   {
@@ -5105,10 +5097,6 @@
   },
   {
     "name": "Kim Nahyun",
-    "isGroup": false
-  },
-  {
-    "name": "Kim Nayoung",
     "isGroup": false
   },
   {
@@ -5168,6 +5156,10 @@
     "isGroup": false
   },
   {
+    "name": "Kim Si Hoo",
+    "isGroup": false
+  },
+  {
     "name": "Kim Si On",
     "isGroup": false
   },
@@ -5224,10 +5216,6 @@
     "isGroup": false
   },
   {
-    "name": "Kim Tae Hyuk",
-    "isGroup": false
-  },
-  {
     "name": "Kim Taehyun",
     "isGroup": false
   },
@@ -5273,10 +5261,6 @@
   },
   {
     "name": "Kim Yeonjeong",
-    "isGroup": false
-  },
-  {
-    "name": "Kim Yeseo",
     "isGroup": false
   },
   {
@@ -5388,6 +5372,10 @@
     "isGroup": false
   },
   {
+    "name": "KITE",
+    "isGroup": true
+  },
+  {
     "name": "Kiwi",
     "isGroup": true
   },
@@ -5400,19 +5388,11 @@
     "isGroup": false
   },
   {
-    "name": "Kkotbyul",
-    "isGroup": false
-  },
-  {
     "name": "KLANG",
     "isGroup": false
   },
   {
     "name": "Ko Eun Sung",
-    "isGroup": false
-  },
-  {
-    "name": "Ko Eunchae",
     "isGroup": false
   },
   {
@@ -5469,10 +5449,6 @@
   },
   {
     "name": "Koonta",
-    "isGroup": false
-  },
-  {
-    "name": "Kosuke",
     "isGroup": false
   },
   {
@@ -5593,6 +5569,10 @@
   },
   {
     "name": "Kwon Yoo Seob",
+    "isGroup": false
+  },
+  {
+    "name": "Kwon Young Bin",
     "isGroup": false
   },
   {
@@ -5760,10 +5740,6 @@
     "isGroup": false
   },
   {
-    "name": "Lee Haeun",
-    "isGroup": false
-  },
-  {
     "name": "Lee Hayoung",
     "isGroup": false
   },
@@ -5789,10 +5765,6 @@
   },
   {
     "name": "Lee Hyunwoo",
-    "isGroup": false
-  },
-  {
-    "name": "Lee Jae Bok",
     "isGroup": false
   },
   {
@@ -5849,10 +5821,6 @@
   },
   {
     "name": "Lee Jiwon",
-    "isGroup": false
-  },
-  {
-    "name": "Lee Jong Hoo",
     "isGroup": false
   },
   {
@@ -5916,7 +5884,7 @@
     "isGroup": false
   },
   {
-    "name": "Lee Sang Soon",
+    "name": "Lee Seoeun",
     "isGroup": false
   },
   {
@@ -5964,10 +5932,6 @@
     "isGroup": false
   },
   {
-    "name": "Lee Si An",
-    "isGroup": false
-  },
-  {
     "name": "Lee Sieun",
     "isGroup": false
   },
@@ -6001,10 +5965,6 @@
   },
   {
     "name": "Lee Su Jae",
-    "isGroup": false
-  },
-  {
-    "name": "Lee Suan",
     "isGroup": false
   },
   {
@@ -6116,10 +6076,6 @@
     "isGroup": true
   },
   {
-    "name": "León",
-    "isGroup": false
-  },
-  {
     "name": "Leta",
     "isGroup": false
   },
@@ -6161,6 +6117,10 @@
   },
   {
     "name": "Lim",
+    "isGroup": false
+  },
+  {
+    "name": "Lim Hyewon",
     "isGroup": false
   },
   {
@@ -6402,6 +6362,10 @@
   {
     "name": "MASC",
     "isGroup": true
+  },
+  {
+    "name": "Masha",
+    "isGroup": false
   },
   {
     "name": "Maskot",
@@ -6896,6 +6860,10 @@
     "isGroup": false
   },
   {
+    "name": "Nam Seung Hyun",
+    "isGroup": false
+  },
+  {
     "name": "Nam Yujin",
     "isGroup": false
   },
@@ -7044,6 +7012,10 @@
     "isGroup": false
   },
   {
+    "name": "NODDED",
+    "isGroup": true
+  },
+  {
     "name": "Noducksoon",
     "isGroup": false
   },
@@ -7169,6 +7141,10 @@
   },
   {
     "name": "Oh Bo Ram",
+    "isGroup": false
+  },
+  {
+    "name": "Oh Da Joon",
     "isGroup": false
   },
   {
@@ -7456,11 +7432,11 @@
     "isGroup": false
   },
   {
-    "name": "Park Hyolim",
+    "name": "Park Hyowon",
     "isGroup": false
   },
   {
-    "name": "Park Hyowon",
+    "name": "Park Hyung Bin",
     "isGroup": false
   },
   {
@@ -7485,10 +7461,6 @@
   },
   {
     "name": "Park Jong Min",
-    "isGroup": false
-  },
-  {
-    "name": "Park Jueon",
     "isGroup": false
   },
   {
@@ -7582,6 +7554,10 @@
   {
     "name": "Peak",
     "isGroup": false
+  },
+  {
+    "name": "PENTACLE",
+    "isGroup": true
   },
   {
     "name": "PENTAGON",
@@ -8320,6 +8296,10 @@
     "isGroup": false
   },
   {
+    "name": "Serendipity",
+    "isGroup": true
+  },
+  {
     "name": "Sero",
     "isGroup": false
   },
@@ -8564,6 +8544,10 @@
     "isGroup": false
   },
   {
+    "name": "Skool",
+    "isGroup": true
+  },
+  {
     "name": "SKYE",
     "isGroup": true
   },
@@ -8672,10 +8656,6 @@
     "isGroup": false
   },
   {
-    "name": "Songyi",
-    "isGroup": false
-  },
-  {
     "name": "Sonnet",
     "isGroup": false
   },
@@ -8721,6 +8701,10 @@
   },
   {
     "name": "Space A",
+    "isGroup": true
+  },
+  {
+    "name": "SPACE ONE",
     "isGroup": true
   },
   {
@@ -8785,10 +8769,6 @@
   },
   {
     "name": "Su Lee",
-    "isGroup": false
-  },
-  {
-    "name": "Su Yeon",
     "isGroup": false
   },
   {
@@ -8972,6 +8952,10 @@
     "isGroup": true
   },
   {
+    "name": "Sweetune",
+    "isGroup": true
+  },
+  {
     "name": "Sweety",
     "isGroup": true
   },
@@ -9053,6 +9037,10 @@
   },
   {
     "name": "Tasty",
+    "isGroup": true
+  },
+  {
+    "name": "Tasty Shop",
     "isGroup": true
   },
   {
@@ -10116,10 +10104,6 @@
     "isGroup": false
   },
   {
-    "name": "Youngyu",
-    "isGroup": false
-  },
-  {
     "name": "Younha",
     "isGroup": false
   },
@@ -10149,10 +10133,6 @@
   },
   {
     "name": "Yu Jun Sang",
-    "isGroup": false
-  },
-  {
-    "name": "Yu Junwon",
     "isGroup": false
   },
   {
@@ -10484,10 +10464,6 @@
     "isGroup": false
   },
   {
-    "name": "강이랑",
-    "isGroup": false
-  },
-  {
     "name": "강전서",
     "isGroup": false
   },
@@ -10542,10 +10518,6 @@
   {
     "name": "거북이",
     "isGroup": true
-  },
-  {
-    "name": "경서",
-    "isGroup": false
   },
   {
     "name": "경준",
@@ -10692,6 +10664,10 @@
     "isGroup": false
   },
   {
+    "name": "권영빈",
+    "isGroup": false
+  },
+  {
     "name": "권유섭",
     "isGroup": false
   },
@@ -10768,6 +10744,10 @@
     "isGroup": false
   },
   {
+    "name": "김건대",
+    "isGroup": false
+  },
+  {
     "name": "김건모",
     "isGroup": false
   },
@@ -10796,19 +10776,11 @@
     "isGroup": false
   },
   {
-    "name": "김나영",
-    "isGroup": false
-  },
-  {
     "name": "김나율",
     "isGroup": false
   },
   {
     "name": "김나현",
-    "isGroup": false
-  },
-  {
-    "name": "김다빈",
     "isGroup": false
   },
   {
@@ -10893,10 +10865,6 @@
   },
   {
     "name": "김민주",
-    "isGroup": false
-  },
-  {
-    "name": "김민지",
     "isGroup": false
   },
   {
@@ -11004,6 +10972,10 @@
     "isGroup": false
   },
   {
+    "name": "김시후",
+    "isGroup": false
+  },
+  {
     "name": "김아름",
     "isGroup": false
   },
@@ -11029,10 +11001,6 @@
   },
   {
     "name": "김영숙",
-    "isGroup": false
-  },
-  {
-    "name": "김예서",
     "isGroup": false
   },
   {
@@ -11112,10 +11080,6 @@
     "isGroup": false
   },
   {
-    "name": "김은찬",
-    "isGroup": false
-  },
-  {
     "name": "김은채",
     "isGroup": false
   },
@@ -11129,6 +11093,10 @@
   },
   {
     "name": "김의영",
+    "isGroup": false
+  },
+  {
+    "name": "김의진",
     "isGroup": false
   },
   {
@@ -11149,10 +11117,6 @@
   },
   {
     "name": "김정화",
-    "isGroup": false
-  },
-  {
-    "name": "김정훈",
     "isGroup": false
   },
   {
@@ -11181,6 +11145,10 @@
   },
   {
     "name": "김준석",
+    "isGroup": false
+  },
+  {
+    "name": "김준영",
     "isGroup": false
   },
   {
@@ -11236,10 +11204,6 @@
     "isGroup": false
   },
   {
-    "name": "김태혁",
-    "isGroup": false
-  },
-  {
     "name": "김태현",
     "isGroup": false
   },
@@ -11252,23 +11216,11 @@
     "isGroup": false
   },
   {
-    "name": "김하늘",
-    "isGroup": false
-  },
-  {
     "name": "김하리",
     "isGroup": false
   },
   {
     "name": "김하린",
-    "isGroup": false
-  },
-  {
-    "name": "김하성",
-    "isGroup": false
-  },
-  {
-    "name": "김하윤",
     "isGroup": false
   },
   {
@@ -11297,6 +11249,10 @@
   },
   {
     "name": "김희석",
+    "isGroup": false
+  },
+  {
+    "name": "께께",
     "isGroup": false
   },
   {
@@ -11364,6 +11320,10 @@
     "isGroup": false
   },
   {
+    "name": "나키",
+    "isGroup": false
+  },
+  {
     "name": "나타니아",
     "isGroup": false
   },
@@ -11389,6 +11349,10 @@
   },
   {
     "name": "남도윤",
+    "isGroup": false
+  },
+  {
+    "name": "남승현",
     "isGroup": false
   },
   {
@@ -11925,7 +11889,7 @@
   },
   {
     "name": "디셈버",
-    "isGroup": false
+    "isGroup": true
   },
   {
     "name": "디아이피",
@@ -12864,10 +12828,6 @@
     "isGroup": false
   },
   {
-    "name": "박꽃별",
-    "isGroup": false
-  },
-  {
     "name": "박나경",
     "isGroup": false
   },
@@ -12940,6 +12900,10 @@
     "isGroup": false
   },
   {
+    "name": "박은빈",
+    "isGroup": false
+  },
+  {
     "name": "박재상",
     "isGroup": false
   },
@@ -12956,10 +12920,6 @@
     "isGroup": false
   },
   {
-    "name": "박주언",
-    "isGroup": false
-  },
-  {
     "name": "박준성",
     "isGroup": false
   },
@@ -12973,10 +12933,6 @@
   },
   {
     "name": "박준환",
-    "isGroup": false
-  },
-  {
-    "name": "박지민",
     "isGroup": false
   },
   {
@@ -13016,11 +12972,11 @@
     "isGroup": false
   },
   {
-    "name": "박화요비",
+    "name": "박형빈",
     "isGroup": false
   },
   {
-    "name": "박효림",
+    "name": "박화요비",
     "isGroup": false
   },
   {
@@ -13049,10 +13005,6 @@
   },
   {
     "name": "방수환",
-    "isGroup": false
-  },
-  {
-    "name": "방시혁",
     "isGroup": false
   },
   {
@@ -13632,6 +13584,10 @@
     "isGroup": false
   },
   {
+    "name": "빈카",
+    "isGroup": false
+  },
+  {
     "name": "빌드업",
     "isGroup": true
   },
@@ -13857,10 +13813,6 @@
   },
   {
     "name": "석소옥",
-    "isGroup": false
-  },
-  {
-    "name": "석우",
     "isGroup": false
   },
   {
@@ -14644,6 +14596,10 @@
     "isGroup": true
   },
   {
+    "name": "아이다",
+    "isGroup": true
+  },
+  {
     "name": "아이덴티티",
     "isGroup": true
   },
@@ -14722,6 +14678,10 @@
   {
     "name": "아일릿",
     "isGroup": true
+  },
+  {
+    "name": "아저미",
+    "isGroup": false
   },
   {
     "name": "아주",
@@ -14913,10 +14873,6 @@
   },
   {
     "name": "양파",
-    "isGroup": false
-  },
-  {
-    "name": "양해욱",
     "isGroup": false
   },
   {
@@ -15496,10 +15452,6 @@
     "isGroup": true
   },
   {
-    "name": "예희",
-    "isGroup": false
-  },
-  {
     "name": "옐로",
     "isGroup": false
   },
@@ -15521,6 +15473,10 @@
   },
   {
     "name": "오다 에리나",
+    "isGroup": false
+  },
+  {
+    "name": "오다준",
     "isGroup": false
   },
   {
@@ -15821,6 +15777,10 @@
   },
   {
     "name": "우효",
+    "isGroup": false
+  },
+  {
+    "name": "욱스",
     "isGroup": false
   },
   {
@@ -16388,15 +16348,11 @@
     "isGroup": false
   },
   {
-    "name": "이산",
-    "isGroup": false
-  },
-  {
-    "name": "이상순",
-    "isGroup": false
-  },
-  {
     "name": "이서윤",
+    "isGroup": false
+  },
+  {
+    "name": "이서은",
     "isGroup": false
   },
   {
@@ -16448,10 +16404,6 @@
     "isGroup": false
   },
   {
-    "name": "이수안",
-    "isGroup": false
-  },
-  {
     "name": "이수영",
     "isGroup": false
   },
@@ -16488,15 +16440,15 @@
     "isGroup": false
   },
   {
-    "name": "이시안",
-    "isGroup": false
-  },
-  {
     "name": "이시율",
     "isGroup": false
   },
   {
     "name": "이시은",
+    "isGroup": false
+  },
+  {
+    "name": "이아",
     "isGroup": false
   },
   {
@@ -16517,10 +16469,6 @@
   },
   {
     "name": "이연희",
-    "isGroup": false
-  },
-  {
-    "name": "이영유",
     "isGroup": false
   },
   {
@@ -16600,10 +16548,6 @@
     "isGroup": false
   },
   {
-    "name": "이재복",
-    "isGroup": false
-  },
-  {
     "name": "이재빈",
     "isGroup": false
   },
@@ -16632,10 +16576,6 @@
     "isGroup": false
   },
   {
-    "name": "이종후",
-    "isGroup": false
-  },
-  {
     "name": "이주은",
     "isGroup": false
   },
@@ -16658,6 +16598,10 @@
   {
     "name": "이즈미",
     "isGroup": false
+  },
+  {
+    "name": "이지",
+    "isGroup": true
   },
   {
     "name": "이지연",
@@ -16702,10 +16646,6 @@
   {
     "name": "이채언루트",
     "isGroup": true
-  },
-  {
-    "name": "이채윤",
-    "isGroup": false
   },
   {
     "name": "이채현",
@@ -16770,10 +16710,6 @@
   {
     "name": "이프아이",
     "isGroup": true
-  },
-  {
-    "name": "이하은",
-    "isGroup": false
   },
   {
     "name": "이현수",
@@ -16904,6 +16840,10 @@
     "isGroup": false
   },
   {
+    "name": "임혜원",
+    "isGroup": false
+  },
+  {
     "name": "있지",
     "isGroup": true
   },
@@ -16940,10 +16880,6 @@
     "isGroup": true
   },
   {
-    "name": "장규현",
-    "isGroup": false
-  },
-  {
     "name": "장근석",
     "isGroup": false
   },
@@ -16957,10 +16893,6 @@
   },
   {
     "name": "장민서",
-    "isGroup": false
-  },
-  {
-    "name": "장수빈",
     "isGroup": false
   },
   {
@@ -16988,11 +16920,11 @@
     "isGroup": false
   },
   {
-    "name": "장주나",
+    "name": "장재형",
     "isGroup": false
   },
   {
-    "name": "장지윤",
+    "name": "장주나",
     "isGroup": false
   },
   {
@@ -17073,10 +17005,6 @@
   },
   {
     "name": "전아인",
-    "isGroup": false
-  },
-  {
-    "name": "전예원",
     "isGroup": false
   },
   {
@@ -17544,10 +17472,6 @@
     "isGroup": false
   },
   {
-    "name": "준원",
-    "isGroup": false
-  },
-  {
     "name": "줄리엣",
     "isGroup": true
   },
@@ -17808,7 +17732,7 @@
     "isGroup": true
   },
   {
-    "name": "카이지",
+    "name": "카잉링",
     "isGroup": false
   },
   {
@@ -17888,6 +17812,10 @@
     "isGroup": false
   },
   {
+    "name": "케빈박",
+    "isGroup": false
+  },
+  {
     "name": "케이브",
     "isGroup": true
   },
@@ -17934,10 +17862,6 @@
   {
     "name": "코스모시",
     "isGroup": true
-  },
-  {
-    "name": "코스케",
-    "isGroup": false
   },
   {
     "name": "코요",
@@ -18034,10 +17958,6 @@
   {
     "name": "크리스탈",
     "isGroup": true
-  },
-  {
-    "name": "크리스티나",
-    "isGroup": false
   },
   {
     "name": "크리스티안",
@@ -18261,6 +18181,10 @@
   },
   {
     "name": "토바 오",
+    "isGroup": false
+  },
+  {
+    "name": "토세",
     "isGroup": false
   },
   {
@@ -18736,6 +18660,10 @@
     "isGroup": true
   },
   {
+    "name": "피에이치원",
+    "isGroup": false
+  },
+  {
     "name": "피오나",
     "isGroup": true
   },
@@ -18789,6 +18717,10 @@
   },
   {
     "name": "하야테",
+    "isGroup": false
+  },
+  {
+    "name": "하오",
     "isGroup": false
   },
   {
@@ -19006,6 +18938,10 @@
   {
     "name": "휘브",
     "isGroup": true
+  },
+  {
+    "name": "히메",
+    "isGroup": false
   },
   {
     "name": "히스토리",
