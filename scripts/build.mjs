@@ -131,15 +131,15 @@ function autoContext(candidates, reviewed) {
 // --------------------------------------------------
 // Model review
 // --------------------------------------------------
-const PROMPT = `You review names of K-pop groups and idols, given as a JSON array of strings. A userscript hides a YouTube video when its title or channel contains one of these names as a whole word or phrase, so a name that also appears in videos unrelated to K-pop would hide those videos by mistake.
-
+const PROMPT = `You review names of K-pop groups and idols, given as a JSON object that maps a number to a name. A userscript hides a YouTube video when its title or channel contains one of these names as a whole word or phrase, so a name that also appears in videos unrelated to K-pop would hide those videos by mistake.
+Judge each name as a whole, never a part of it ("Kim Ahyun" is not "Kim").
 Flag a name as ambiguous only when a normal YouTube video that has nothing to do with K-pop could plausibly contain it: an ordinary English or Korean word or phrase, a common given name or surname, a place, a brand or product, a unit or technical term, or a name shared with a well-known non-K-pop artist, character or show.
 Do not flag a name just because it is short, contains digits, or contains punctuation. A coined or unusual spelling that is unlikely to appear anywhere else is not ambiguous.
 
 Ambiguous examples: Wind, Treasure, Infinite, Jake, Sunny Days, 4K, 4G, 10CM, 소녀
 Not ambiguous examples: BLACKPINK, A.C.E, (M)IRROR, 2NISE, 6MIX, A.B.O., Stray Kids, 엔믹스
 
-Reply with JSON only: {"ambiguous": [names copied exactly as given]}. Use an empty array when none are ambiguous.`;
+Reply with JSON only: {"ambiguous": [numbers of the ambiguous names]}. Use an empty array when none are ambiguous.`;
 
 async function askModel(names) {
   const res = await fetch(MODEL_URL, {
@@ -150,14 +150,14 @@ async function askModel(names) {
     },
     body: JSON.stringify({
       systemInstruction: { parts: [{ text: PROMPT }] },
-      contents: [{ role: 'user', parts: [{ text: JSON.stringify(names) }] }],
+      contents: [{ role: 'user', parts: [{ text: JSON.stringify(Object.fromEntries(names.map((n, i) => [i + 1, n]))) }] }],
       generationConfig: {
         temperature: 0,
         thinkingConfig: { thinkingLevel: 'low' }, // lowest level gemini-flash-latest accepts
         responseMimeType: 'application/json',
         responseSchema: {
           type: 'OBJECT',
-          properties: { ambiguous: { type: 'ARRAY', items: { type: 'STRING' } } },
+          properties: { ambiguous: { type: 'ARRAY', items: { type: 'INTEGER' } } },
           required: ['ambiguous'],
         },
       },
@@ -170,10 +170,9 @@ async function askModel(names) {
   const { ambiguous } = JSON.parse(text);
   if (!Array.isArray(ambiguous)) throw new Error(`model reply has no "ambiguous" array: ${text}`);
 
-  const asked = new Set(names);
-  const unknown = ambiguous.filter(n => !asked.has(n));
-  if (unknown.length) throw new Error(`model returned names it was not given: ${unknown.join(', ')}`);
-  return new Set(ambiguous);
+  const invalid = ambiguous.filter(n => !Number.isInteger(n) || n < 1 || n > names.length);
+  if (invalid.length) throw new Error(`model returned numbers outside 1..${names.length}: ${invalid.join(', ')}`);
+  return new Set(ambiguous.map(n => names[n - 1]));
 }
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
