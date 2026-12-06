@@ -131,8 +131,14 @@ function autoContext(candidates, reviewed) {
 // --------------------------------------------------
 // Model review
 // --------------------------------------------------
-const PROMPT = `You review names of K-pop groups and idols, given as a JSON array of strings. A userscript hides YouTube videos whose title or channel contains one of these names as a whole word.
-Flag a name as ambiguous when it commonly appears in titles unrelated to K-pop: ordinary English or Korean words, common given names or surnames, numbers, places, brands, or names shared with well-known non-K-pop artists.
+const PROMPT = `You review names of K-pop groups and idols, given as a JSON array of strings. A userscript hides a YouTube video when its title or channel contains one of these names as a whole word or phrase, so a name that also appears in videos unrelated to K-pop would hide those videos by mistake.
+
+Flag a name as ambiguous only when a normal YouTube video that has nothing to do with K-pop could plausibly contain it: an ordinary English or Korean word or phrase, a common given name or surname, a place, a brand or product, a unit or technical term, or a name shared with a well-known non-K-pop artist, character or show.
+Do not flag a name just because it is short, contains digits, or contains punctuation. A coined or unusual spelling that is unlikely to appear anywhere else is not ambiguous.
+
+Ambiguous examples: Wind, Treasure, Infinite, Jake, Sunny Days, 4K, 4G, 10CM, 소녀
+Not ambiguous examples: BLACKPINK, A.C.E, (M)IRROR, 2NISE, 6MIX, A.B.O., Stray Kids, 엔믹스
+
 Reply with JSON only: {"ambiguous": [names copied exactly as given]}. Use an empty array when none are ambiguous.`;
 
 async function askModel(names) {
