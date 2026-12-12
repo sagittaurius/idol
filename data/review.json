@@ -3084,6 +3084,10 @@
     "isGroup": false
   },
   {
+    "name": "Jelly",
+    "isGroup": true
+  },
+  {
     "name": "Jewelry",
     "isGroup": true
   },
@@ -3849,6 +3853,10 @@
   },
   {
     "name": "KOYOTE",
+    "isGroup": true
+  },
+  {
+    "name": "Kreative Idols",
     "isGroup": true
   },
   {
@@ -6920,10 +6928,6 @@
     "isGroup": true
   },
   {
-    "name": "TREASURE",
-    "isGroup": true
-  },
-  {
     "name": "Triple H",
     "isGroup": true
   },
@@ -7241,6 +7245,10 @@
   },
   {
     "name": "WhiteDay",
+    "isGroup": true
+  },
+  {
+    "name": "Who",
     "isGroup": true
   },
   {
@@ -12556,6 +12564,10 @@
     "isGroup": false
   },
   {
+    "name": "젤리",
+    "isGroup": true
+  },
+  {
     "name": "조빈",
     "isGroup": false
   },
@@ -13718,6 +13730,10 @@
   {
     "name": "황요한",
     "isGroup": false
+  },
+  {
+    "name": "후",
+    "isGroup": true
   },
   {
     "name": "휘브",
