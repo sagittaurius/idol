@@ -8,27 +8,29 @@
 // Outputs (data/):
 //   block.json     { updated, en, ko, context } — what the userscript fetches
 //                    en/ko   safe names, blocked on their own
-//                    context ambiguous idol names tied to their group names (auto) + context.json (manual)
-//   review.json    ambiguous names with nothing to tie to (group names, idols without a group)
+//                    context ambiguous names tied to their group names / members / fandom
+//   review.json    ambiguous names with nothing to tie to
 //                  → add them to context.json with group names or keywords
 //   reviewed.json  updated cache
+//
+// NOTE: the NewJeans/NJZ whitelist lives in the userscript (NJ_SIGNAL), not here.
+// This script does not need to know about it — the userscript's isWhiteSignal
+// short-circuits every block path, so a whitelisted name in block.json is inert.
+// Keeping the whitelist out of this file keeps the two layers decoupled.
 
 import fs from 'node:fs';
 import path from 'node:path';
 
 const DATASET_URL = 'https://raw.githubusercontent.com/castdrian/kdapi/refs/heads/dev/data/dataset.json';
-// Alias that follows Google's newest Flash release, so retirements don't break the build.
 const MODEL = 'gemini-3.1-flash-lite';
 const MODEL_URL = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`;
 const BATCH_SIZE = 200;
-const MAX_REQUESTS = Number(process.env.MAX_REQUESTS ?? 200); // stay under the free daily quota
-const REQUEST_GAP_MS = 13000;                                  // ≤ 10 requests/min
+const MAX_REQUESTS = Number(process.env.MAX_REQUESTS ?? 200);
+const REQUEST_GAP_MS = 13000;
 const MAX_LEN = 40;
 const DATA = 'data';
 
-// The userscript matches these with dedicated boundary rules.
 const SCRIPT_HANDLED = new Set(['ive', '&team']);
-
 const HANGUL = /[가-힣]/;
 
 // --------------------------------------------------
@@ -54,15 +56,22 @@ function readLines(name) {
 function assertManual(name, fragments) {
   for (const f of fragments) {
     if (SCRIPT_HANDLED.has(f)) throw new Error(`${name}: "${f}" is handled by the userscript, remove it`);
-    new RegExp(f); // throws on an invalid fragment
+    new RegExp(f);
   }
 }
 
+// PATCH 3: context values are literals in the userscript (esc() wraps each),
+// so a metacharacter here silently becomes a name that never matches.
 function assertContext(context) {
   for (const [token, words] of Object.entries(context)) {
     if (token !== token.toLowerCase()) throw new Error(`context.json: key "${token}" must be lowercase`);
     if (!Array.isArray(words) || !words.length || !words.every(w => typeof w === 'string' && w)) {
       throw new Error(`context.json: "${token}" must map to a non-empty array of strings`);
+    }
+    for (const w of words) {
+      if (/[.*+?^${}()|[\]\\|]/.test(w)) {
+        throw new Error(`context.json: "${token}" → "${w}" contains regex metacharacters; use one literal name per entry`);
+      }
     }
   }
 }
@@ -78,15 +87,13 @@ function assertReviewed(reviewed) {
 // --------------------------------------------------
 function normalize(raw) {
   if (typeof raw !== 'string') return null;
-  const n = raw.normalize('NFC').trim().replace(/\s+/g, ' '); // kdapi has NFD Hangul; the model answers in NFC
+  const n = raw.normalize('NFC').trim().replace(/\s+/g, ' ');
   if (!n || n.length > MAX_LEN) return null;
-  if (!/\p{L}/u.test(n)) return null;                 // "+", "257", "1/N"
-  if (n.length === 1 && !HANGUL.test(n)) return null;  // "y"; keep "뷔"
+  if (!/\p{L}/u.test(n)) return null;
+  if (n.length === 1 && !HANGUL.test(n)) return null;
   return n;
 }
 
-// Map<lowercase name, { name, isGroup, groups: Set<string> }>
-// groups = lowercase English + Korean names of every group that an idol with this name belongs to.
 function collectCandidates(groups, idols) {
   const groupById = new Map(groups.map(g => [g.id, g]));
   const out = new Map();
@@ -116,14 +123,60 @@ function collectCandidates(groups, idols) {
   return out;
 }
 
-// Ambiguous idol names are tied to the groups they belong to.
-// Ambiguous group names and idols without a group have nothing to tie to → review.json.
-function autoContext(candidates, reviewed) {
+// PATCH 1 + 2: reverse index group → member names (en+ko) and fandom.
+// Ambiguous groups use this so "twice" gets ["nayeon", ..., "once"] instead of
+// landing in review.json forever.
+function groupContext(groups, idols) {
+  const groupById = new Map(groups.map(g => [g.id, g]));
+  const members = new Map();
+  const fandom = new Map();
+
+  for (const g of groups) {
+    const gk = normalize(g.name)?.toLowerCase();
+    if (!gk) continue;
+    const fd = g.fandom;
+    const fname = typeof fd === 'string' ? fd : fd?.name;
+    if (fname) {
+      for (const part of fname.split(/[/,&]/)) {
+        const n = normalize(part)?.toLowerCase();
+        if (n && n !== gk) {
+          if (!fandom.has(gk)) fandom.set(gk, new Set());
+          fandom.get(gk).add(n);
+        }
+      }
+    }
+  }
+
+  for (const i of idols) {
+    for (const ref of i.groups ?? []) {
+      const g = groupById.get(ref.id);
+      const gk = g ? normalize(g.name)?.toLowerCase() : normalize(ref.name)?.toLowerCase();
+      if (!gk) continue;
+      if (!members.has(gk)) members.set(gk, new Set());
+      for (const n of [i.name, i.names?.korean]) {
+        const nk = normalize(n)?.toLowerCase();
+        if (nk && nk !== gk) members.get(gk).add(nk);
+      }
+    }
+  }
+
+  return { members, fandom };
+}
+
+function autoContext(candidates, reviewed, groupCtx) {
   const out = {};
   for (const [key, c] of candidates) {
-    if (reviewed[key] !== true || c.isGroup) continue;
-    const words = [...c.groups].filter(g => g !== key).sort(); // a name tied to itself would block on its own
-    if (words.length) out[key] = words;
+    if (reviewed[key] !== true) continue;
+    if (c.isGroup) {
+      const words = [
+        ...(groupCtx.members.get(key) ?? []),
+        ...(groupCtx.fandom.get(key) ?? []),
+      ].filter(w => w !== key).sort();
+      if (words.length) out[key] = words;
+    } else {
+      const words = [...c.groups].filter(g => g !== key).sort();
+      if (words.length) out[key] = words;
+    }
   }
   return out;
 }
@@ -153,7 +206,7 @@ async function askModel(names) {
       contents: [{ role: 'user', parts: [{ text: JSON.stringify(Object.fromEntries(names.map((n, i) => [i + 1, n]))) }] }],
       generationConfig: {
         temperature: 0,
-        thinkingConfig: { thinkingLevel: 'low' }, // lowest level gemini-flash-latest accepts
+        thinkingConfig: { thinkingLevel: 'low' },
         responseMimeType: 'application/json',
         responseSchema: {
           type: 'OBJECT',
@@ -181,7 +234,6 @@ function writeReviewed(reviewed) {
   writeJSON('reviewed.json', Object.fromEntries(Object.entries(reviewed).sort(([a], [b]) => a.localeCompare(b))));
 }
 
-// Mutates `reviewed`. Returns the number of names still unreviewed.
 async function reviewPending(candidates, reviewed) {
   const pending = [...candidates.values()].filter(c => !(c.name.toLowerCase() in reviewed)).map(c => c.name);
   if (pending.length && !process.env.GEMINI_API_KEY) throw new Error('GEMINI_API_KEY is required to review new names');
@@ -193,17 +245,15 @@ async function reviewPending(candidates, reviewed) {
     const flagged = await askModel(batch);
     requests++;
     for (const n of batch) reviewed[n.toLowerCase()] = flagged.has(n);
-    writeReviewed(reviewed); // keep progress if a later batch fails
+    writeReviewed(reviewed);
     console.log(`  reviewed ${Math.min(i + BATCH_SIZE, pending.length)}/${pending.length}`);
   }
   return Math.max(0, pending.length - requests * BATCH_SIZE);
 }
 
 // --------------------------------------------------
-// Regex assembly
+// Regex assembly (unchanged)
 // --------------------------------------------------
-// Names are emitted as a character trie: ~14k flat alternatives cost ~1.2 ms
-// per test() in the browser, the trie ~0.1 ms.
 const escapeChar = c => (c === ' ' ? ' ?' : c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
 
 function buildTrie(keys) {
@@ -214,7 +264,7 @@ function buildTrie(keys) {
       if (!node.has(c)) node.set(c, new Map());
       node = node.get(c);
     }
-    node.set('', null); // end of a name
+    node.set('', null);
   }
   return root;
 }
@@ -245,17 +295,24 @@ assertReviewed(reviewed);
 
 const dataset = await getJSON(DATASET_URL);
 const candidates = collectCandidates(dataset.groups, dataset.idols);
-console.log(`kdapi ${dataset.generatedAt}: ${candidates.size} candidate names`);
+const groupCtx = groupContext(dataset.groups, dataset.idols);
+const updatedAt = dataset.generatedAt ?? new Date().toISOString(); // PATCH 5
+console.log(`kdapi ${updatedAt}: ${candidates.size} candidate names`);
 
 const stillPending = await reviewPending(candidates, reviewed);
 
 const safe = [...candidates.keys()].filter(k => reviewed[k] === false);
-const auto = autoContext(candidates, reviewed);
-const fullContext = { ...auto, ...context };
+
+// PATCH 4: names the userscript's (?<![a-z0-9]) / (?![a-z0-9]) guards can't bound cleanly.
+const badEdges = safe.filter(k => /^[^a-z0-9가-힣]|[^a-z0-9가-힣]$/i.test(k));
+if (badEdges.length) console.warn(`names with non-alnum edges (userscript guards may misbehave): ${badEdges.join(', ')}`);
+
+const auto = autoContext(candidates, reviewed, groupCtx);
+const fullContext = { ...auto, ...context }; // hand-edited context.json wins
 const flagged = [...candidates.entries()].filter(([k]) => reviewed[k] === true && !(k in fullContext));
 
 writeJSON('block.json', {
-  updated: dataset.generatedAt,
+  updated: updatedAt,
   en: buildAlternation(manualEn, safe.filter(k => !HANGUL.test(k))),
   ko: buildAlternation(manualKo, safe.filter(k => HANGUL.test(k))),
   context: fullContext,
