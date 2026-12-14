@@ -166,14 +166,13 @@ function groupContext(groups, idols) {
 function autoContext(candidates, reviewed, groupCtx) {
   const out = {};
   for (const [key, c] of candidates) {
-    if (reviewed[key] !== true) continue;
     if (c.isGroup) {
       const words = [
         ...(groupCtx.members.get(key) ?? []),
         ...(groupCtx.fandom.get(key) ?? []),
       ].filter(w => w !== key).sort();
       if (words.length) out[key] = words;
-    } else {
+    } else if (reviewed[key] === true) {
       const words = [...c.groups].filter(g => g !== key).sort();
       if (words.length) out[key] = words;
     }
@@ -235,7 +234,7 @@ function writeReviewed(reviewed) {
 }
 
 async function reviewPending(candidates, reviewed) {
-  const pending = [...candidates.values()].filter(c => !(c.name.toLowerCase() in reviewed)).map(c => c.name);
+  const pending = [...candidates.values()].filter(c => !c.isGroup).filter(c => !(c.name.toLowerCase() in reviewed)).map(c => c.name);
   if (pending.length && !process.env.GEMINI_API_KEY) throw new Error('GEMINI_API_KEY is required to review new names');
 
   let requests = 0;
