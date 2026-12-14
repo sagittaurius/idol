@@ -108,6 +108,10 @@
     "isGroup": true
   },
   {
+    "name": "4MULA",
+    "isGroup": true
+  },
+  {
     "name": "4seazn",
     "isGroup": true
   },
@@ -673,6 +677,10 @@
   },
   {
     "name": "Apple",
+    "isGroup": true
+  },
+  {
+    "name": "Apple Jam",
     "isGroup": true
   },
   {
@@ -6608,6 +6616,10 @@
     "isGroup": false
   },
   {
+    "name": "Sungryung",
+    "isGroup": false
+  },
+  {
     "name": "Sungwook",
     "isGroup": false
   },
@@ -6977,10 +6989,6 @@
   },
   {
     "name": "TWEETY",
-    "isGroup": true
-  },
-  {
-    "name": "TWICE",
     "isGroup": true
   },
   {
@@ -10740,6 +10748,10 @@
     "isGroup": true
   },
   {
+    "name": "애플잼",
+    "isGroup": true
+  },
+  {
     "name": "액자",
     "isGroup": true
   },
@@ -11821,6 +11833,10 @@
   },
   {
     "name": "이성경",
+    "isGroup": false
+  },
+  {
+    "name": "이성령",
     "isGroup": false
   },
   {
@@ -13020,6 +13036,10 @@
     "isGroup": false
   },
   {
+    "name": "크러핀",
+    "isGroup": true
+  },
+  {
     "name": "크리스탈",
     "isGroup": true
   },
@@ -13382,6 +13402,10 @@
   {
     "name": "펠릭스",
     "isGroup": false
+  },
+  {
+    "name": "포뮬라",
+    "isGroup": true
   },
   {
     "name": "포미닛",
